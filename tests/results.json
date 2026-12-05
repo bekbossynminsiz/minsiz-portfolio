@@ -1,0 +1,142 @@
+[
+  {
+    "id": "TC-01",
+    "title": "Home first screen shows title, photo and intro without scrolling (1366×768)",
+    "covers": "AC-01, FR-01",
+    "result": "Pass",
+    "evidence": "vertical centres {'title': 190, 'photo': 331, 'intro': 425}, JS errors: 0"
+  },
+  {
+    "id": "TC-02",
+    "title": "Switching EN → ҚАЗ on Projects keeps the page and sets html lang",
+    "covers": "AC-02, FR-02, FR-03",
+    "result": "Pass",
+    "evidence": "url=projects.html?lang=kk, lang=kk, h1=ЖОБАЛАРЫМ"
+  },
+  {
+    "id": "TC-03",
+    "title": "Chosen language (RU) is remembered on the next page without ?lang",
+    "covers": "AC-03, FR-04",
+    "result": "Pass",
+    "evidence": "lang=ru, РУС aria-pressed=true"
+  },
+  {
+    "id": "TC-04",
+    "title": "Main menu on every page links to all 5 pages and marks the current one",
+    "covers": "FR-12, NFR-02",
+    "result": "Pass",
+    "evidence": "all 25 links present, current page marked"
+  },
+  {
+    "id": "TC-05",
+    "title": "Education page shows KBTU, SITE, major, year, school and 6 subjects",
+    "covers": "AC-04, FR-05, FR-06",
+    "result": "Pass",
+    "evidence": "subjects=6, missing=[]"
+  },
+  {
+    "id": "TC-06",
+    "title": "Project GitHub links open in a new tab with rel=noopener",
+    "covers": "AC-05, FR-07, NFR-05",
+    "result": "Pass",
+    "evidence": "['https://github.com/bekbossynminsiz/Project', 'https://github.com/imcringeabl/student-marketplace']"
+  },
+  {
+    "id": "TC-07",
+    "title": "No horizontal scroll at 360/375/768/1366/1920 px, all pages × 3 languages (90 checks)",
+    "covers": "AC-06, NFR-01",
+    "result": "Pass",
+    "evidence": "0 overflows"
+  },
+  {
+    "id": "TC-08",
+    "title": "Mobile menu opens with the button, shows 5 pages, closes with Esc (375 px)",
+    "covers": "AC-07, FR-12",
+    "result": "Pass",
+    "evidence": "hidden before=True, aria-expanded=true, links=5, closed by Esc=True"
+  },
+  {
+    "id": "TC-09",
+    "title": "Tab reaches skip link, menu and language buttons with a visible focus outline",
+    "covers": "AC-08, NFR-03",
+    "result": "Pass",
+    "evidence": "tab order: ['Skip to content', 'Minsiz', 'Home', 'Education', 'Projects', 'Beyond code', 'Contact', 'ҚАЗ', 'РУС', 'ENG']; without outline: []"
+  },
+  {
+    "id": "TC-10",
+    "title": "Every image has alt text, translated into kk and ru",
+    "covers": "AC-09, NFR-03",
+    "result": "Pass",
+    "evidence": "10 images × 3 languages; problems: none"
+  },
+  {
+    "id": "TC-11",
+    "title": "Beyond code page shows achievements, hobby gallery, books and music",
+    "covers": "AC-10, FR-08, FR-09",
+    "result": "Pass",
+    "evidence": "gallery photos=3, missing=[]"
+  },
+  {
+    "id": "TC-12",
+    "title": "Contact links work; no phone number or 12-digit IIN anywhere",
+    "covers": "AC-11, FR-11, NFR-04",
+    "result": "Pass",
+    "evidence": "links=['https://github.com/bekbossynminsiz', 'https://t.me/mns1z', 'mailto:m_bekbossyn@kbtu.kz']; pages with phone/IIN pattern: none"
+  },
+  {
+    "id": "TC-13",
+    "title": "404 page shows a message and a link back to Home",
+    "covers": "AC-12, FR-13",
+    "result": "Pass",
+    "evidence": "text='Мұндай бет жоқ немесе ол көшірілген.', link=index.html?lang=kk"
+  },
+  {
+    "id": "TC-14",
+    "title": "Every text key used in HTML exists in all three dictionaries",
+    "covers": "T5, NFR-07",
+    "result": "Pass",
+    "evidence": "keys used=124, dictionary sizes={'kk': 136, 'ru': 136, 'en': 136}, missing={'kk': [], 'ru': [], 'en': []}"
+  },
+  {
+    "id": "TC-15",
+    "title": "All internal links, scripts, styles and images exist",
+    "covers": "Definition of done",
+    "result": "Pass",
+    "evidence": "broken: none"
+  },
+  {
+    "id": "TC-16",
+    "title": "Pages declare UTF-8 and render Kazakh letters",
+    "covers": "NFR-09, T5",
+    "result": "Pass",
+    "evidence": "charset declared=True, Kazakh letters found: ІіҒғҚқңүұӘәӨө"
+  },
+  {
+    "id": "TC-17",
+    "title": "Page title and meta description change with the language",
+    "covers": "T5 (page metadata)",
+    "result": "Pass",
+    "evidence": "titles=['Бекбосын Мінсіз — ҚБТУ «Ақпараттық жүйелер» студенті', 'Бекбосын Мінсіз — студентка «Информационных систем» в КБТУ', 'Bekbossyn Minsiz — Information Systems student at KBTU']"
+  },
+  {
+    "id": "TC-18",
+    "title": "Site works without JavaScript (English) and when storage is blocked; fonts blocked → fallback fonts",
+    "covers": "NFR-05, graceful failure",
+    "result": "Pass",
+    "evidence": "no-JS English visible=True, blocked storage still switches language=True"
+  },
+  {
+    "id": "TC-19",
+    "title": "Text colour contrast is at least 4.5:1 (WCAG AA)",
+    "covers": "NFR-03",
+    "result": "Pass",
+    "evidence": "{'body text on cream': 13.32, 'muted text on cream': 6.72, 'burgundy links on cream': 7.46, 'cream on espresso': 13.32, 'rose on espresso': 8.64, 'muted on blush': 6.33, 'footer muted on footer bg': 7.09, 'song text on espresso': 10.76}"
+  },
+  {
+    "id": "TC-20",
+    "title": "Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB",
+    "covers": "NFR-06",
+    "result": "Pass",
+    "evidence": "KB per page: {'index.html': 195, 'education.html': 73, 'projects.html': 282, 'activities.html': 552, 'contact.html': 73}"
+  }
+]
