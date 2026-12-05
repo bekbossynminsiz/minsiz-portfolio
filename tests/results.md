@@ -1,10 +1,10 @@
 # Automated test results
 
-Target: local copy · 2026-12-06 00:34 · 25/25 passed · 34 s
+Target: local copy · 2026-12-06 01:34 · 25/25 passed · 35 s
 
 | ID | Test | Covers | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| TC-01 | Home first screen shows title, photo and intro without scrolling (1366×768) | AC-01, FR-01 | Pass | vertical centres {'title': 190, 'photo': 331, 'intro': 425}, JS errors: 0 |
+| TC-01 | Home first screen shows title, photo and intro without scrolling (1366×768) | AC-01, FR-01 | Pass | vertical centres {'title': 190, 'photo': 337, 'intro': 436}, JS errors: 0 |
 | TC-02 | Switching EN → ҚАЗ on Projects keeps the page and sets html lang | AC-02, FR-02, FR-03 | Pass | url=projects.html?lang=kk, lang=kk, h1=ЖОБАЛАРЫМ |
 | TC-03 | Chosen language (RU) is remembered on the next page without ?lang | AC-03, FR-04 | Pass | lang=ru, РУС aria-pressed=true |
 | TC-04 | Main menu on every page links to all 5 pages and marks the current one | FR-12, NFR-02 | Pass | all 25 links present, current page marked |

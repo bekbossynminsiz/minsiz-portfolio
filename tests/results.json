@@ -4,7 +4,7 @@
     "title": "Home first screen shows title, photo and intro without scrolling (1366×768)",
     "covers": "AC-01, FR-01",
     "result": "Pass",
-    "evidence": "vertical centres {'title': 190, 'photo': 331, 'intro': 425}, JS errors: 0"
+    "evidence": "vertical centres {'title': 190, 'photo': 337, 'intro': 436}, JS errors: 0"
   },
   {
     "id": "TC-02",
