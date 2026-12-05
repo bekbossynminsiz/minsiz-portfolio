@@ -1,0 +1,16 @@
+%% Sitemap of the personal website (T3)
+flowchart TD
+  H["Home<br/>index.html<br/>intro · facts · about · skills · plans"]
+  E["Education<br/>education.html<br/>KBTU · School No. 48 · subjects"]
+  P["Projects<br/>projects.html<br/>MovieList · Student Marketplace"]
+  A["Beyond code<br/>activities.html<br/>achievements · hobbies · books · music"]
+  C["Contact<br/>contact.html<br/>GitHub · Telegram · email · privacy"]
+  N["404<br/>404.html"]
+  H --- E & P & A & C
+  P -.-> GH1(["GitHub: bekbossynminsiz/Project"])
+  P -.-> GH2(["GitHub: imcringeabl/student-marketplace"])
+  C -.-> GH(["GitHub profile"])
+  C -.-> TG(["Telegram @mns1z"])
+  C -.-> EM(["mailto: university email"])
+  N --> H
+  L{{"Language switch on every page<br/>ҚАЗ / РУС / ENG · ?lang=kk|ru|en"}} -.- H & E & P & A & C

@@ -1,0 +1,27 @@
+%% Sequence diagram: opening a page and switching language (T3)
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant S as InfinityFree (Apache)
+  participant J as js/app.js
+  participant D as lang/kk.js, ru.js, en.js
+  participant L as localStorage
+  V->>B: open https://minsiz.freedev.app/projects.html
+  B->>S: GET projects.html, css, js, lang files
+  S-->>B: 200 OK (UTF-8, HTTPS)
+  B->>J: DOMContentLoaded
+  J->>J: detectLang(): ?lang → saved → browser → en
+  J->>L: getItem("site-lang")
+  L-->>J: "ru" (or null)
+  J->>D: read window.I18N["ru"]
+  J->>B: apply(): texts, alt, html lang, title, meta, link ?lang
+  B-->>V: Projects page in Russian
+  V->>B: click ҚАЗ
+  B->>J: setLang("kk")
+  J->>L: setItem("site-lang", "kk")
+  J->>B: apply("kk") + history.replaceState(?lang=kk)
+  B-->>V: same page in Kazakh (html lang="kk")
+  V->>B: click "Байланыс" (contact.html?lang=kk)
+  B->>S: GET contact.html?lang=kk
+  S-->>B: 200 OK
+  B-->>V: Contact page stays in Kazakh

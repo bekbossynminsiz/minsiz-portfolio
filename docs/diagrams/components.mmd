@@ -1,0 +1,31 @@
+%% Component diagram of the static website (T3)
+flowchart LR
+  subgraph Client["Visitor's browser"]
+    direction TB
+    HTML["HTML pages (6)<br/>semantic markup, English fallback text"]
+    CSS["css/style.css<br/>design tokens, layout, responsive rules"]
+    subgraph APP["js/app.js"]
+      direction TB
+      DL["detectLang()"] --> AP["apply(lang)"]
+      SL["setLang(lang)"] --> AP
+      MN["initMenu()"]
+      RV["initReveal()"]
+    end
+    I18N["lang/en.js · ru.js · kk.js<br/>window.I18N dictionaries"]
+    LS[("localStorage<br/>site-lang")]
+    HTML --> CSS
+    HTML --> APP
+    AP --> I18N
+    SL --> LS
+    DL --> LS
+  end
+  subgraph Host["InfinityFree hosting"]
+    direction TB
+    HT[".htaccess<br/>HTTPS redirect · UTF-8 · 404 · headers"]
+    FILES["htdocs/<br/>HTML, CSS, JS, img"]
+  end
+  CDN["jsDelivr CDN<br/>Fontsource web fonts"]
+  EXT["External links<br/>GitHub · Telegram · mailto"]
+  Client -- "HTTPS GET" --> Host
+  CSS -- "@font-face" --> CDN
+  HTML -.-> EXT
