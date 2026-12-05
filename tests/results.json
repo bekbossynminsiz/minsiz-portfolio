@@ -137,7 +137,7 @@
     "title": "Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB",
     "covers": "NFR-06",
     "result": "Pass",
-    "evidence": "KB per page: {'index.html': 209, 'education.html': 88, 'projects.html': 297, 'activities.html': 569, 'contact.html': 88}"
+    "evidence": "KB per page: {'index.html': 210, 'education.html': 88, 'projects.html': 297, 'activities.html': 569, 'contact.html': 88}"
   },
   {
     "id": "TC-21",

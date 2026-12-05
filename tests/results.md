@@ -1,6 +1,6 @@
 # Automated test results
 
-Target: local copy · 2026-12-06 01:40 · 25/25 passed · 34 s
+Target: local copy · 2026-12-06 01:59 · 25/25 passed · 35 s
 
 | ID | Test | Covers | Result | Evidence |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Target: local copy · 2026-12-06 01:40 · 25/25 passed · 34 s
 | TC-17 | Page title and meta description change with the language | T5 (page metadata) | Pass | titles=['Бекбосын Мінсіз — ҚБТУ «Ақпараттық жүйелер» студенті', 'Бекбосын Мінсіз — студентка «Информационных систем» в КБТУ', 'Bekbossyn Minsiz — Information Systems student at KBTU'] |
 | TC-18 | Site works without JavaScript (English) and when storage is blocked; fonts blocked → fallback fonts | NFR-05, graceful failure | Pass | no-JS English visible=True, blocked storage still switches language=True |
 | TC-19 | Text colour contrast is at least 4.5:1 (WCAG AA) | NFR-03 | Pass | {'body text on cream': 13.32, 'muted text on cream': 6.72, 'burgundy links on cream': 7.46, 'cream on espresso': 13.32, 'rose on espresso': 8.64, 'muted on blush': 6.33, 'footer muted on footer bg': 7.09, 'song text on espresso': 10.76} |
-| TC-20 | Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB | NFR-06 | Pass | KB per page: {'index.html': 209, 'education.html': 88, 'projects.html': 297, 'activities.html': 569, 'contact.html': 88} |
+| TC-20 | Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB | NFR-06 | Pass | KB per page: {'index.html': 210, 'education.html': 88, 'projects.html': 297, 'activities.html': 569, 'contact.html': 88} |
 | TC-21 | English text written in the HTML equals lang/en.js (no drift) | NFR-07, review R-06 | Pass | differences: none |
 | TC-22 | Header and footer identical on all pages; exactly one current-page link | Maintainability, review R-09 | Pass | identical=True, one aria-current per page=True |
 | TC-23 | Focus outline on the dark header is rose (8.6:1); every page has a CSP; no inline styles | NFR-03, NFR-05, review R-01/R-04 | Pass | outline colour=rgb(217, 179, 176), CSP on all pages=True, inline styles absent=True, JS errors=0 |
