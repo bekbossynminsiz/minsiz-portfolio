@@ -11,7 +11,7 @@ window.I18N.en = {
   "nav.contact": "Contact",
   "topbar.left": "IS student · KBTU",
   "topbar.right": "Bekbossyn Minsiz",
-  "footer.made": "© 2026 Bekbossyn Minsiz. Built with an AI coding assistant, reviewed and edited by hand.",
+  "footer.made": "Made for the Software Engineering course (TSIS #01) with an AI coding assistant; every text and decision was reviewed by me.",
   "footer.privacy": "No cookies, no forms, no trackers.",
 
   "home.meta.title": "Bekbossyn Minsiz — Information Systems student at KBTU",
@@ -136,5 +136,11 @@ window.I18N.en = {
   "book2.d": "The 1813 classic about Elizabeth Bennet, Mr Darcy and first impressions.",
   "act.music.title": "On my playlist",
   "act.music.lead": "Favourite artists and a few of their songs.",
-  "act.illus.note": "Book covers and records here are drawn for this site, not the original artwork."
+  "act.illus.note": "Book covers and records here are drawn for this site, not the original artwork.",
+  "footer.kicker": "Portfolio",
+  "footer.desc": "Personal portfolio of a KBTU Information Systems student.",
+  "footer.pages": "Pages",
+  "footer.find": "Find me",
+  "footer.copy": "© 2026 Bekbossyn Minsiz. Photos are personal — please don't reuse them.",
+  "footer.top": "Back to top ↑"
 };
