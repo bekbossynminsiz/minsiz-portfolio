@@ -312,7 +312,7 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 /* ---------- contact ---------- */
 .contact-hero { text-align: center; }
 .contact-hero .script { color: var(--rose); }
-.contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; gap: 1.25rem; margin: 2.5rem auto 0; list-style: none; padding: 0; }
+.contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: center; gap: 1.25rem; margin: 2.5rem auto 0; list-style: none; padding: 0; }
 .contact-links a {
   display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border: 2px solid var(--cream); border-radius: 999px;
   color: var(--cream); text-decoration: none; font-family: var(--f-display); text-transform: uppercase; letter-spacing: .06em; font-size: 1.1rem;
@@ -320,7 +320,7 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 }
 .contact-links a:hover { background: var(--cream); color: var(--espresso); }
 .contact-links svg { width: 28px; height: 28px; flex: none; }
-.contact-links small { display: block; font: .85rem var(--f-mono); text-transform: none; letter-spacing: 0; opacity: .85; }
+.contact-links small { display: block; overflow-wrap: anywhere; font: .85rem var(--f-mono); text-transform: none; letter-spacing: 0; opacity: .85; }
 .privacy { max-width: 46rem; }
 
 /* ---------- 404 ---------- */

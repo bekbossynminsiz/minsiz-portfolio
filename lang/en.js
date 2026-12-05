@@ -100,14 +100,14 @@ window.I18N.en = {
   "act.tart.alt": "A round home-made cheesecake tart on baking paper",
 
   "con.meta.title": "Contact — Bekbossyn Minsiz",
-  "con.meta.desc": "How to contact Bekbossyn Minsiz: GitHub and Telegram. Privacy statement.",
+  "con.meta.desc": "How to contact Bekbossyn Minsiz: GitHub, Telegram and university email. Privacy statement.",
   "con.big": "Let's work together",
   "con.lead": "Write to me about internships, projects or studies.",
   "con.github": "GitHub",
   "con.telegram": "Telegram",
   "con.privacy.title": "Privacy statement",
   "con.privacy.p1": "This website has no forms, cookies, analytics or trackers and does not collect personal data. Your language choice is stored only in your own browser.",
-  "con.privacy.p2": "I do not publish my phone number, address, grades or documents. Faces of other people in photos are cropped or blurred. Fonts are loaded from the jsDelivr CDN.",
+  "con.privacy.p2": "I do not publish my phone number, address, grades or documents; the only email shown is my university address. Faces of other people in photos are cropped or blurred. Fonts are loaded from the jsDelivr CDN.",
 
   "nf.meta.title": "Page not found — Bekbossyn Minsiz",
   "nf.big": "404",
@@ -142,5 +142,6 @@ window.I18N.en = {
   "footer.pages": "Pages",
   "footer.find": "Find me",
   "footer.copy": "© 2026 Bekbossyn Minsiz. Photos are personal — please don't reuse them.",
-  "footer.top": "Back to top ↑"
+  "footer.top": "Back to top ↑",
+  "con.email": "Email"
 };
