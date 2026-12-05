@@ -95,7 +95,7 @@
     "title": "Every text key used in HTML exists in all three dictionaries",
     "covers": "T5, NFR-07",
     "result": "Pass",
-    "evidence": "keys used=133, dictionary sizes={'kk': 166, 'ru': 166, 'en': 166}, missing={'kk': [], 'ru': [], 'en': []}"
+    "evidence": "keys used=131, dictionary sizes={'kk': 166, 'ru': 166, 'en': 166}, missing={'kk': [], 'ru': [], 'en': []}"
   },
   {
     "id": "TC-15",

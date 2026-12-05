@@ -1,6 +1,6 @@
 # Automated test results
 
-Target: local copy · 2026-12-06 00:20 · 25/25 passed · 33 s
+Target: local copy · 2026-12-06 00:34 · 25/25 passed · 34 s
 
 | ID | Test | Covers | Result | Evidence |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Target: local copy · 2026-12-06 00:20 · 25/25 passed · 33 s
 | TC-11 | Beyond code page shows achievements, hobby gallery, books and music | AC-10, FR-08, FR-09 | Pass | gallery photos=3, missing=[] |
 | TC-12 | Contact links work; no phone number or 12-digit IIN anywhere | AC-11, FR-11, NFR-04 | Pass | links=['https://github.com/bekbossynminsiz', 'https://t.me/mns1z', 'mailto:m_bekbossyn@kbtu.kz']; pages with phone/IIN pattern: none |
 | TC-13 | 404 page shows a message and a link back to Home | AC-12, FR-13 | Pass | text='Мұндай бет жоқ немесе ол көшірілген.', link=/index.html?lang=kk |
-| TC-14 | Every text key used in HTML exists in all three dictionaries | T5, NFR-07 | Pass | keys used=133, dictionary sizes={'kk': 166, 'ru': 166, 'en': 166}, missing={'kk': [], 'ru': [], 'en': []} |
+| TC-14 | Every text key used in HTML exists in all three dictionaries | T5, NFR-07 | Pass | keys used=131, dictionary sizes={'kk': 166, 'ru': 166, 'en': 166}, missing={'kk': [], 'ru': [], 'en': []} |
 | TC-15 | All internal links, scripts, styles and images exist | Definition of done | Pass | broken: none |
 | TC-16 | Pages declare UTF-8 and render Kazakh letters | NFR-09, T5 | Pass | charset declared=True, Kazakh letters found: ІіҒғҚқңүұӘәӨө |
 | TC-17 | Page title and meta description change with the language | T5 (page metadata) | Pass | titles=['Бекбосын Мінсіз — ҚБТУ «Ақпараттық жүйелер» студенті', 'Бекбосын Мінсіз — студентка «Информационных систем» в КБТУ', 'Bekbossyn Minsiz — Information Systems student at KBTU'] |
