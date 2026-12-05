@@ -1,6 +1,6 @@
 # Automated test results
 
-Target: local copy · 2026-12-05 23:52 · 20/20 passed · 31 s
+Target: local copy · 2026-12-05 23:56 · 24/24 passed · 32 s
 
 | ID | Test | Covers | Result | Evidence |
 | --- | --- | --- | --- | --- |
@@ -16,11 +16,15 @@ Target: local copy · 2026-12-05 23:52 · 20/20 passed · 31 s
 | TC-10 | Every image has alt text, translated into kk and ru | AC-09, NFR-03 | Pass | 10 images × 3 languages; problems: none |
 | TC-11 | Beyond code page shows achievements, hobby gallery, books and music | AC-10, FR-08, FR-09 | Pass | gallery photos=3, missing=[] |
 | TC-12 | Contact links work; no phone number or 12-digit IIN anywhere | AC-11, FR-11, NFR-04 | Pass | links=['https://github.com/bekbossynminsiz', 'https://t.me/mns1z', 'mailto:m_bekbossyn@kbtu.kz']; pages with phone/IIN pattern: none |
-| TC-13 | 404 page shows a message and a link back to Home | AC-12, FR-13 | Pass | text='Мұндай бет жоқ немесе ол көшірілген.', link=index.html?lang=kk |
-| TC-14 | Every text key used in HTML exists in all three dictionaries | T5, NFR-07 | Pass | keys used=124, dictionary sizes={'kk': 136, 'ru': 136, 'en': 136}, missing={'kk': [], 'ru': [], 'en': []} |
+| TC-13 | 404 page shows a message and a link back to Home | AC-12, FR-13 | Pass | text='Мұндай бет жоқ немесе ол көшірілген.', link=/index.html?lang=kk |
+| TC-14 | Every text key used in HTML exists in all three dictionaries | T5, NFR-07 | Pass | keys used=130, dictionary sizes={'kk': 142, 'ru': 142, 'en': 142}, missing={'kk': [], 'ru': [], 'en': []} |
 | TC-15 | All internal links, scripts, styles and images exist | Definition of done | Pass | broken: none |
 | TC-16 | Pages declare UTF-8 and render Kazakh letters | NFR-09, T5 | Pass | charset declared=True, Kazakh letters found: ІіҒғҚқңүұӘәӨө |
 | TC-17 | Page title and meta description change with the language | T5 (page metadata) | Pass | titles=['Бекбосын Мінсіз — ҚБТУ «Ақпараттық жүйелер» студенті', 'Бекбосын Мінсіз — студентка «Информационных систем» в КБТУ', 'Bekbossyn Minsiz — Information Systems student at KBTU'] |
 | TC-18 | Site works without JavaScript (English) and when storage is blocked; fonts blocked → fallback fonts | NFR-05, graceful failure | Pass | no-JS English visible=True, blocked storage still switches language=True |
 | TC-19 | Text colour contrast is at least 4.5:1 (WCAG AA) | NFR-03 | Pass | {'body text on cream': 13.32, 'muted text on cream': 6.72, 'burgundy links on cream': 7.46, 'cream on espresso': 13.32, 'rose on espresso': 8.64, 'muted on blush': 6.33, 'footer muted on footer bg': 7.09, 'song text on espresso': 10.76} |
-| TC-20 | Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB | NFR-06 | Pass | KB per page: {'index.html': 195, 'education.html': 73, 'projects.html': 282, 'activities.html': 552, 'contact.html': 73} |
+| TC-20 | Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB | NFR-06 | Pass | KB per page: {'index.html': 197, 'education.html': 75, 'projects.html': 284, 'activities.html': 554, 'contact.html': 76} |
+| TC-21 | English text written in the HTML equals lang/en.js (no drift) | NFR-07, review R-06 | Pass | differences: none |
+| TC-22 | Header and footer identical on all pages; exactly one current-page link | Maintainability, review R-09 | Pass | identical=True, one aria-current per page=True |
+| TC-23 | Focus outline on the dark header is rose (8.6:1); every page has a CSP; no inline styles | NFR-03, NFR-05, review R-01/R-04 | Pass | outline colour=rgb(217, 179, 176), CSP on all pages=True, inline styles absent=True, JS errors=0 |
+| TC-24 | Without JavaScript the menu stays visible on a 375 px phone | FR-12, review R-08 | Pass | visible links=5, scrollWidth=375 |

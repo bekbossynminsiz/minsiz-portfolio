@@ -200,7 +200,7 @@ async def main(base):
             ctx, pg, err = await open_page(b, f"{base}/404.html?lang=kk")
         home = await pg.get_attribute(".nf a.btn", "href")
         txt = (await pg.locator(".nf h1").inner_text()).strip()
-        record("TC-13", "404 page shows a message and a link back to Home", "AC-12, FR-13", bool(home and home.startswith("index.html")) and len(txt) > 5, f"text='{txt}', link={home}")
+        record("TC-13", "404 page shows a message and a link back to Home", "AC-12, FR-13", bool(home and home.lstrip("/").startswith("index.html")) and len(txt) > 5, f"text='{txt}', link={home}")
         await ctx.close()
 
         # TC-14 translation completeness (NFR-07, T5)
@@ -220,7 +220,7 @@ async def main(base):
         for page_ in PAGES + ["404.html"]:
             html = (ROOT / page_).read_text(encoding="utf-8")
             for ref in re.findall(r'(?:href|src)="([^"#:]+?)(?:\?[^"]*)?"', html):
-                if not (ROOT / ref).exists():
+                if not (ROOT / ref.lstrip("/")).exists():
                     broken.append(f"{page_}: {ref}")
         record("TC-15", "All internal links, scripts, styles and images exist", "Definition of done", not broken, f"broken: {broken or 'none'}")
 
@@ -281,6 +281,50 @@ async def main(base):
             files = [page_, "css/style.css", "js/app.js", "lang/en.js", "lang/ru.js", "lang/kk.js"] + re.findall(r'src="(img/[^"]+)"', html)
             weights[page_] = round(sum((ROOT / f).stat().st_size for f in set(files)) / 1024)
         record("TC-20", "Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB", "NFR-06", all(v < 1536 for v in weights.values()) and all(f.stat().st_size <= 300 * 1024 for f in (ROOT / "img").glob("*")), f"KB per page: {weights}")
+
+        # TC-21 English fallback text in HTML equals lang/en.js (review finding R-06)
+        ctx, pg, err = await open_page(b, f"{base}/index.html")
+        en = await pg.evaluate("window.I18N.en")
+        await ctx.close()
+        drift = []
+        import html as _h
+        for page_ in PAGES + ["404.html"]:
+            src = (ROOT / page_).read_text(encoding="utf-8")
+            for tag, key, txt in re.findall(r'<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>([^<]*)</\1>', src):
+                if key in en and _h.unescape(txt).strip() != en[key].strip():
+                    drift.append(f"{page_}:{key}")
+        record("TC-21", "English text written in the HTML equals lang/en.js (no drift)", "NFR-07, review R-06", not drift, f"differences: {drift or 'none'}")
+
+        # TC-22 shared header/footer identical; aria-current matches the page (review finding R-09)
+        def shell(t):
+            h = re.search(r"<header.*?</header>", t, re.S).group(0)
+            f_ = re.search(r"<footer.*?</footer>", t, re.S).group(0)
+            return re.sub(r' aria-current="page"', "", h), re.sub(r'f-pages-\w+', "f-pages", f_)
+        shells = {p_: shell((ROOT / p_).read_text(encoding="utf-8")) for p_ in PAGES}
+        same = len({v for v in shells.values()}) == 1
+        cur_ok = all(len(re.findall(r'aria-current="page"', (ROOT / p_).read_text(encoding="utf-8"))) == 1 for p_ in PAGES)
+        record("TC-22", "Header and footer identical on all pages; exactly one current-page link", "Maintainability, review R-09", same and cur_ok, f"identical={same}, one aria-current per page={cur_ok}")
+
+        # TC-23 focus visible on dark header + CSP present (review findings R-01, R-04)
+        ctx, pg, err = await open_page(b, f"{base}/index.html?lang=en")
+        await pg.focus('button[data-set-lang="kk"]')
+        await pg.keyboard.press("Tab")
+        col = await pg.evaluate("getComputedStyle(document.activeElement).outlineColor")
+        csp = all("Content-Security-Policy" in (ROOT / p_).read_text(encoding="utf-8") for p_ in PAGES + ["404.html"])
+        no_inline_style = not any('style="' in (ROOT / p_).read_text(encoding="utf-8") for p_ in PAGES + ["404.html"])
+        ok = col in ("rgb(217, 179, 176)",) and csp and no_inline_style and not err
+        record("TC-23", "Focus outline on the dark header is rose (8.6:1); every page has a CSP; no inline styles", "NFR-03, NFR-05, review R-01/R-04", ok, f"outline colour={col}, CSP on all pages={csp}, inline styles absent={no_inline_style}, JS errors={len(err)}")
+        await ctx.close()
+
+        # TC-24 menu usable without JavaScript on mobile (review finding R-08)
+        ctx = await b.new_context(java_script_enabled=False, viewport={"width": 375, "height": 800})
+        pg = await ctx.new_page()
+        await pg.route(re.compile(r"cdn\.jsdelivr\.net"), lambda r: r.abort())
+        await pg.goto(f"{base}/index.html", wait_until="domcontentloaded")
+        vis = await pg.locator("#site-nav a:visible").count()
+        sw = await pg.evaluate("document.documentElement.scrollWidth")
+        await ctx.close()
+        record("TC-24", "Without JavaScript the menu stays visible on a 375 px phone", "FR-12, review R-08", vis == 5 and sw <= 375, f"visible links={vis}, scrollWidth={sw}")
 
         await b.close()
 

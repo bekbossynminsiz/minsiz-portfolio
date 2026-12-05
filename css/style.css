@@ -121,14 +121,16 @@ a:hover { color: var(--espresso); }
 .menu-toggle .bars::after { position: absolute; top: 5px; }
 
 @media (max-width: 880px) {
-  .menu-toggle { display: inline-flex; }
-  .site-nav {
+  .js .menu-toggle { display: inline-flex; }
+  .header-inner { flex-wrap: wrap; }
+  .site-nav ul { flex-wrap: wrap; }
+  .js .site-nav {
     position: absolute; left: 0; right: 0; top: 100%;
     background: var(--espresso); border-top: 1px solid rgba(239, 230, 218, .15);
     display: none;
   }
-  .site-nav.is-open { display: block; }
-  .site-nav ul { flex-direction: column; padding: .5rem 1.25rem 1rem; }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav ul { flex-direction: column; flex-wrap: nowrap; padding: .5rem 1.25rem 1rem; }
   .site-nav a { padding: .85rem .25rem; font-size: 1.1rem; border-bottom: 1px solid rgba(239, 230, 218, .1); }
   .site-nav a[aria-current="page"] { border-bottom-color: var(--rose); }
   .brand { font-size: 1.7rem; }
@@ -450,3 +452,14 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .to-top { display: inline-block; margin-top: .6rem; font: 600 .8rem var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--burgundy); }
 @media (max-width: 980px) { .site-footer .wrap.footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .site-footer .wrap.footer-grid { grid-template-columns: 1fr; gap: 1.75rem; } }
+
+/* ---------- code review fixes ---------- */
+/* Visible focus on dark backgrounds (burgundy on espresso was 1.8:1) */
+.site-header :focus-visible, .section--dark :focus-visible, .ticket:not(.ticket--light) :focus-visible { outline-color: var(--rose); }
+.section-title--card { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.section--tight { padding-top: 1rem; }
+.nf-title { margin-top: 1.5rem; }
+.record--lavender { --label: #cbb3d1; --label-ink: #2a1c16; }
+.record--sage { --label: #a9b597; --label-ink: #2a1c16; }
+.record--wine { --label: #7a2e3a; --label-ink: #efe6da; }
+.record--mauve { --label: #d4a9ab; --label-ink: #2a1c16; }

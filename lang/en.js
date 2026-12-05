@@ -143,5 +143,11 @@ window.I18N.en = {
   "footer.find": "Find me",
   "footer.copy": "© 2026 Bekbossyn Minsiz. Photos are personal — please don't reuse them.",
   "footer.top": "Back to top ↑",
-  "con.email": "Email"
+  "con.email": "Email",
+  "brand.aria": "Minsiz — home",
+  "nav.aria": "Main menu",
+  "lang.aria": "Choose language",
+  "newtab": "(opens in a new tab)",
+  "chip.auth": "Sign-in",
+  "cap.kbtu25": "KBTU · 25 years"
 };

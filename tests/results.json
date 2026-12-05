@@ -88,14 +88,14 @@
     "title": "404 page shows a message and a link back to Home",
     "covers": "AC-12, FR-13",
     "result": "Pass",
-    "evidence": "text='Мұндай бет жоқ немесе ол көшірілген.', link=index.html?lang=kk"
+    "evidence": "text='Мұндай бет жоқ немесе ол көшірілген.', link=/index.html?lang=kk"
   },
   {
     "id": "TC-14",
     "title": "Every text key used in HTML exists in all three dictionaries",
     "covers": "T5, NFR-07",
     "result": "Pass",
-    "evidence": "keys used=124, dictionary sizes={'kk': 136, 'ru': 136, 'en': 136}, missing={'kk': [], 'ru': [], 'en': []}"
+    "evidence": "keys used=130, dictionary sizes={'kk': 142, 'ru': 142, 'en': 142}, missing={'kk': [], 'ru': [], 'en': []}"
   },
   {
     "id": "TC-15",
@@ -137,6 +137,34 @@
     "title": "Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB",
     "covers": "NFR-06",
     "result": "Pass",
-    "evidence": "KB per page: {'index.html': 195, 'education.html': 73, 'projects.html': 282, 'activities.html': 552, 'contact.html': 73}"
+    "evidence": "KB per page: {'index.html': 197, 'education.html': 75, 'projects.html': 284, 'activities.html': 554, 'contact.html': 76}"
+  },
+  {
+    "id": "TC-21",
+    "title": "English text written in the HTML equals lang/en.js (no drift)",
+    "covers": "NFR-07, review R-06",
+    "result": "Pass",
+    "evidence": "differences: none"
+  },
+  {
+    "id": "TC-22",
+    "title": "Header and footer identical on all pages; exactly one current-page link",
+    "covers": "Maintainability, review R-09",
+    "result": "Pass",
+    "evidence": "identical=True, one aria-current per page=True"
+  },
+  {
+    "id": "TC-23",
+    "title": "Focus outline on the dark header is rose (8.6:1); every page has a CSP; no inline styles",
+    "covers": "NFR-03, NFR-05, review R-01/R-04",
+    "result": "Pass",
+    "evidence": "outline colour=rgb(217, 179, 176), CSP on all pages=True, inline styles absent=True, JS errors=0"
+  },
+  {
+    "id": "TC-24",
+    "title": "Without JavaScript the menu stays visible on a 375 px phone",
+    "covers": "FR-12, review R-08",
+    "result": "Pass",
+    "evidence": "visible links=5, scrollWidth=375"
   }
 ]
