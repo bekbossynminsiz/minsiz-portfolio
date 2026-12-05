@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Bekbossyn Minsiz</title>
+  <meta name="description" content="Projects by Bekbossyn Minsiz: MovieList and Student Marketplace, with links to the source code on GitHub.">
+  <meta name="theme-color" content="#2a1c16">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="lang/en.js" defer></script>
+  <script src="lang/ru.js" defer></script>
+  <script src="lang/kk.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="proj">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" data-internal aria-label="Minsiz — home">Minsiz</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" data-internal data-i18n="nav.home">Home</a></li>
+          <li><a href="education.html" data-internal data-i18n="nav.education">Education</a></li>
+          <li><a href="projects.html" data-internal data-i18n="nav.projects" aria-current="page">Projects</a></li>
+          <li><a href="activities.html" data-internal data-i18n="nav.activities">Beyond code</a></li>
+          <li><a href="contact.html" data-internal data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language / Тіл / Язык">
+          <button type="button" data-set-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">ҚАЗ</button>
+          <button type="button" data-set-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+          <button type="button" data-set-lang="en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="bars" aria-hidden="true"></span><span class="label" data-i18n="menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap topbar" aria-hidden="true"><span data-i18n="topbar.left">IS student · KBTU</span><span data-i18n="topbar.right">Bekbossyn Minsiz</span></div>
+    <div class="wrap page-hero">
+      <h1 class="mega" data-i18n="proj.big">My work</h1>
+      <span class="script" aria-hidden="true">projects</span>
+    </div>
+    <section style="padding-top:1rem">
+      <div class="wrap">
+        <article class="project reveal">
+          <div class="project-media stack-shots">
+            <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="img/movielist-search.jpg" width="1100" height="458" loading="lazy" alt="MovieList search page with a grid of popular movie posters" data-i18n-alt="proj.ml.alt1"></div>
+            <div class="browser"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="img/movielist-watchlist.jpg" width="811" height="377" loading="lazy" alt="MovieList watchlist page of a signed-in user with saved movies" data-i18n-alt="proj.ml.alt2"></div>
+          </div>
+          <div>
+            <span class="tag" data-i18n="proj.ml.tag">Web app</span>
+            <h3>MovieList</h3>
+            <p data-i18n="proj.ml.d">A movie catalogue: users search films and load popular titles through the TMDB API, sign in and keep personal lists — Watchlist, Favorites and Watch Later.</p>
+            <ul class="chips"><li>TMDB API</li><li>Auth</li><li>Watchlist</li><li>Favorites</li></ul>
+            <a class="btn btn--solid" href="https://github.com/bekbossynminsiz/Project" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Source code on GitHub</span>&nbsp;↗</a>
+            <p class="note" data-i18n="proj.ml.tmdb">Movie posters come from the TMDB API and belong to their rights holders. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+          </div>
+        </article>
+        <article class="project project--flip reveal">
+          <div class="project-media">
+            <div class="cover-card" aria-hidden="true">
+              <p class="mega">Student<br>Market</p>
+              <span class="script">place</span>
+              <ul><li>Flask</li><li>SQLite</li><li>pytest</li><li>CSRF</li></ul>
+            </div>
+          </div>
+          <div>
+            <span class="tag" data-i18n="proj.sm.tag">Team project</span>
+            <h3>Student Marketplace</h3>
+            <p data-i18n="proj.sm.d">A student marketplace: register and sign in, post listings, search, message sellers, save favourites and mark items as sold. Built with Python (Flask), SQLite and HTML templates, covered by pytest tests, with CSRF protection and secure session cookies.</p>
+            <p><strong data-i18n="proj.sm.role">My role: mostly backend and frontend development; I took part in the whole process, from planning to testing.</strong></p>
+            <ul class="chips"><li>Python</li><li>Flask</li><li>SQLite</li><li>pytest</li></ul>
+            <a class="btn btn--solid" href="https://github.com/imcringeabl/student-marketplace" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.code">Source code on GitHub</span>&nbsp;↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span class="brand" aria-hidden="true">Minsiz</span></p>
+      <p data-i18n="footer.made">© 2026 Bekbossyn Minsiz. Built with an AI coding assistant, reviewed and edited by hand.</p>
+      <p data-i18n="footer.privacy">No cookies, no forms, no trackers.</p>
+    </div>
+  </footer>
+</body>
+</html>
