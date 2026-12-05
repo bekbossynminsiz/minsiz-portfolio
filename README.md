@@ -50,5 +50,6 @@ Upload all files (including `.htaccess`) into `htdocs/` on InfinityFree via File
 
 - Fonts: Oswald, Cormorant Garamond, Great Vibes, IBM Plex Mono, Inter, served by Fontsource via jsDelivr, SIL Open Font License 1.1.
 - GitHub and Telegram icons: simplified brand marks drawn as inline SVG, used only to link to the profiles.
-- Photos: own photos by Bekbossyn Minsiz. Movie posters in MovieList screenshots come from TMDB and belong to their rights holders.
+- Illustrations (desk scene, book covers, vinyl records, ornaments): drawn for this site in SVG/CSS; they are not the original book covers or album art.
+- Photos: own photos by Bekbossyn Minsiz. Student Marketplace screenshots show seed test data. Movie posters in MovieList screenshots come from TMDB and belong to their rights holders.
 - Code: written with an AI coding assistant (Claude), reviewed and edited by the author. Released under the MIT licence (see `LICENSE`); photos and personal texts are **not** covered by the MIT licence.

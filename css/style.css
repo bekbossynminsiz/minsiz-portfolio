@@ -362,3 +362,73 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
   .menu-toggle .label { display: none; }
   .header-inner { gap: .5rem; }
 }
+
+/* ---------- skills + desk illustration ---------- */
+.skills-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; }
+.skills { margin: 1.5rem 0 0; display: grid; gap: .9rem; }
+.skills > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; border-top: 1px solid var(--paper-dark); padding-top: .9rem; }
+.skills dt { font: 600 .82rem var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--burgundy); }
+.skills dd { margin: 0; }
+.skills .chips { margin: 0; }
+.skills .chips li { background: #f8f1e8; }
+.illus { width: 100%; max-width: 460px; height: auto; justify-self: center; }
+
+/* ---------- Student Marketplace screenshots ---------- */
+.stack-shots--tall { position: relative; }
+.stack-shots--tall .browser:nth-child(2) { width: 46%; margin: -8rem 0 0 auto; }
+
+/* ---------- books ---------- */
+.books { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.book { display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem; align-items: center; }
+.book-a { font: .85rem var(--f-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--burgundy); margin: 0 0 .5rem; }
+.book p:last-child { margin: 0; color: var(--muted); }
+.book-cover {
+  aspect-ratio: 2 / 3; border-radius: 3px 8px 8px 3px; padding: 14px; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between; text-align: center; position: relative;
+  box-shadow: var(--shadow), inset 6px 0 0 rgba(0,0,0,.12);
+  transform: rotate(-3deg); transition: transform .3s ease;
+}
+.book:nth-child(2) .book-cover { transform: rotate(3deg); }
+.book:hover .book-cover { transform: rotate(0) translateY(-4px); }
+.book-cover::before { content: ""; position: absolute; inset: 8px; border: 1.5px solid currentColor; border-radius: 2px; opacity: .6; }
+.book-cover--rose { background: #e9c4c8; color: #7a2e3a; }
+.book-cover--dark { background: var(--espresso); color: #c8a16a; }
+.book-cover-t { font: italic 600 1.35rem/1.05 var(--f-serif); }
+.book-cover-a { font: .62rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.orn { width: 70px; height: 24px; }
+
+/* ---------- records ---------- */
+.records { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+.record h3 { font-family: var(--f-display); text-transform: uppercase; font-weight: 700; font-size: 1.35rem; margin: 1rem 0 .4rem; color: var(--cream); }
+.record-art { position: relative; aspect-ratio: 1.25 / 1; }
+.sleeve {
+  position: absolute; left: 0; top: 0; width: 72%; aspect-ratio: 1; background: var(--label); color: var(--label-ink);
+  z-index: 2; display: flex; align-items: flex-end; padding: .8rem; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6);
+  background-image: radial-gradient(circle at 75% 25%, rgba(255,255,255,.25) 0 18%, transparent 19%), repeating-linear-gradient(135deg, rgba(0,0,0,.04) 0 6px, transparent 6px 12px);
+}
+.sleeve span { font: 700 1.05rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+.vinyl {
+  position: absolute; right: 0; top: 6%; width: 68%; aspect-ratio: 1; border-radius: 50%; z-index: 1;
+  background: radial-gradient(circle, var(--label) 0 15%, #120c0a 15.5% 17%, transparent 17.5%),
+              repeating-radial-gradient(circle, #0f0a08 0 2px, #3d2f29 2px 3px);
+  box-shadow: 0 0 0 2px rgba(239,230,218,.18), 0 6px 18px -6px rgba(0,0,0,.7); transition: transform .6s ease;
+}
+.record:hover .vinyl { transform: translateX(10%) rotate(180deg); }
+.songs { margin: 0; padding-left: 1.2rem; color: #dccfc0; font-size: .95rem; }
+.songs li::marker { color: var(--rose); font-family: var(--f-mono); }
+.note--light { color: #cbbcae; margin-top: 2rem; }
+
+@media (max-width: 980px) { .records { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 880px) {
+  .skills-grid, .books { grid-template-columns: 1fr; }
+  .illus { max-width: 340px; }
+  .stack-shots--tall .browser:nth-child(2) { margin-top: -4rem; }
+}
+@media (max-width: 520px) {
+  .book { grid-template-columns: 110px 1fr; gap: 1rem; }
+  .book-cover-t { font-size: 1.05rem; }
+  .skills > div { grid-template-columns: 1fr; gap: .4rem; }
+  .records { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .sleeve span { font-size: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) { .vinyl, .book-cover { transition: none; } }
