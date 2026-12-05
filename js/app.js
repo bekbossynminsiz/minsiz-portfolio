@@ -8,6 +8,7 @@
   var SUPPORTED = ["kk", "ru", "en"];
   var STORAGE_KEY = "site-lang";
   var dicts = window.I18N || {};
+  var current = "en";
 
   function safeGet() {
     try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
@@ -34,6 +35,7 @@
   function apply(lang) {
     var dict = dicts[lang] || dicts.en;
     var page = document.body.getAttribute("data-page");
+    current = lang;
     document.documentElement.lang = lang;
 
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
@@ -55,6 +57,13 @@
     var meta = document.querySelector('meta[name="description"]');
     if (desc && meta) meta.setAttribute("content", desc);
 
+    // Clickable books and records: translated "More about …" labels.
+    document.querySelectorAll("[data-info]").forEach(function (el) {
+      el.setAttribute("aria-label", t(dict, "dlg.open") + " " + infoTitle(el, dict));
+    });
+    var open = document.getElementById("info-dialog");
+    if (open && open.open && open.dataset.item) fillInfo(document.querySelector('[data-info="' + open.dataset.item + '"]'));
+
     // Language buttons show which one is active.
     document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === lang ? "true" : "false");
@@ -65,6 +74,46 @@
       var base = a.getAttribute("href").split("?")[0];
       a.setAttribute("href", base + "?lang=" + lang);
     });
+  }
+
+  function infoTitle(el, dict) {
+    var key = el.getAttribute("data-title-key");
+    return key ? (t(dict, key) || "") : (el.getAttribute("data-title") || "");
+  }
+
+  // Fills the info dialog for a book or an artist (textContent only, no HTML).
+  function fillInfo(el) {
+    if (!el) return;
+    var dict = dicts[current] || dicts.en;
+    var id = el.getAttribute("data-info");
+    var set = function (elId, text) { var n = document.getElementById(elId); if (n) n.textContent = text || ""; };
+    set("info-kind", t(dict, el.getAttribute("data-kind")));
+    set("info-title", infoTitle(el, dict));
+    set("info-sub", t(dict, id + ".sub"));
+    set("info-p1", t(dict, id + ".p1"));
+    set("info-facts", t(dict, id + ".facts"));
+    var link = document.getElementById("info-link");
+    if (link) link.setAttribute("href", el.getAttribute("data-link"));
+  }
+
+  function initInfo() {
+    var dlg = document.getElementById("info-dialog");
+    if (!dlg) return;
+    var opener = null;
+    document.querySelectorAll("[data-info]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        opener = el;
+        dlg.dataset.item = el.getAttribute("data-info");
+        fillInfo(el);
+        if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+      });
+    });
+    function close() { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); }
+    dlg.querySelector("[data-close]").addEventListener("click", close);
+    // Click on the dark backdrop closes the dialog.
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    // Return focus to the book or record that opened it.
+    dlg.addEventListener("close", function () { if (opener) opener.focus(); });
   }
 
   function setLang(lang) {
@@ -122,5 +171,6 @@
     apply(detectLang());
     initMenu();
     initReveal();
+    initInfo();
   });
 })();

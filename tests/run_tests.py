@@ -326,6 +326,27 @@ async def main(base):
         await ctx.close()
         record("TC-24", "Without JavaScript the menu stays visible on a 375 px phone", "FR-12, review R-08", vis == 5 and sw <= 375, f"visible links={vis}, scrollWidth={sw}")
 
+        # TC-25 book/artist info dialog (FR-09)
+        ctx, pg, err = await open_page(b, f"{base}/activities.html?lang=ru", 390, 844)
+        await pg.click('[data-info="a4"]')
+        opened = await pg.evaluate("document.getElementById('info-dialog').open")
+        title = await pg.text_content("#info-title")
+        sub = await pg.text_content("#info-sub")
+        await pg.keyboard.press("Escape")
+        closed = not await pg.evaluate("document.getElementById('info-dialog').open")
+        back = await pg.evaluate("document.activeElement.getAttribute('data-info')")
+        await pg.click('[data-info="b2"]')
+        await pg.click('#info-dialog [data-close]')
+        await pg.click('button[data-set-lang="kk"]')
+        await pg.click('[data-info="b2"]')
+        kk_title = await pg.text_content("#info-sub")
+        await pg.wait_for_timeout(500)
+        sw = await pg.evaluate("document.documentElement.scrollWidth")
+        await pg.screenshot(path=str(ROOT / "tests" / "dialog-mobile.png"))
+        ok = opened and title == "Halsey" and "1994" in sub and closed and back == "a4" and "Джейн Остин" in kk_title and not err and sw <= 390
+        record("TC-25", "Clicking a book or record opens an info card; Esc closes it and focus returns; text follows the language", "FR-09, NFR-03", ok, f"opened={opened}, title={title}, sub='{sub}', Esc closed={closed}, focus back on={back}, kk subtitle='{kk_title}'")
+        await ctx.close()
+
         await b.close()
 
 

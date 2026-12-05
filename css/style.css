@@ -463,3 +463,27 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .record--sage { --label: #a9b597; --label-ink: #2a1c16; }
 .record--wine { --label: #7a2e3a; --label-ink: #efe6da; }
 .record--mauve { --label: #d4a9ab; --label-ink: #2a1c16; }
+
+/* ---------- clickable books/records + info dialog ---------- */
+button.book-cover, button.record-art { font: inherit; border: 0; cursor: pointer; width: 100%; }
+button.record-art { background: none; padding: 0; display: block; }
+.book-cover > span { position: relative; }
+.hint { font: .85rem var(--f-mono); color: var(--burgundy); margin-top: .25rem; }
+.records .record-art:focus-visible { outline-offset: 6px; }
+.info-dialog {
+  width: min(560px, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 0; border: 0; border-radius: 10px;
+  background: #f8f1e8; color: var(--ink); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+}
+.info-dialog::backdrop { background: rgba(42, 28, 22, .72); }
+.info-dialog[open] { animation: dlg-in .25s ease; }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+.info-inner { padding: 2rem 2rem 1.75rem; position: relative; border-top: 6px solid var(--burgundy); border-radius: 10px; }
+.info-inner h2 { font: 700 clamp(1.7rem, 5vw, 2.3rem)/1.05 var(--f-display); text-transform: uppercase; margin: 0 0 .4rem; color: var(--espresso); }
+.info-sub { font: .85rem var(--f-mono); letter-spacing: .06em; color: var(--burgundy); margin: 0 0 1rem; }
+.info-facts { font-family: var(--f-serif); font-style: italic; font-size: 1.15rem; color: var(--brown); border-left: 3px solid var(--rose); padding-left: .8rem; margin: 1rem 0 1.4rem; }
+.info-close {
+  position: absolute; top: .8rem; right: .8rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--paper-dark);
+  background: transparent; font-size: 1.6rem; line-height: 1; color: var(--espresso); cursor: pointer;
+}
+.info-close:hover { background: var(--espresso); color: var(--cream); }
+@media (prefers-reduced-motion: reduce) { .info-dialog[open] { animation: none; } }

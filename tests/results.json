@@ -95,7 +95,7 @@
     "title": "Every text key used in HTML exists in all three dictionaries",
     "covers": "T5, NFR-07",
     "result": "Pass",
-    "evidence": "keys used=130, dictionary sizes={'kk': 142, 'ru': 142, 'en': 142}, missing={'kk': [], 'ru': [], 'en': []}"
+    "evidence": "keys used=133, dictionary sizes={'kk': 166, 'ru': 166, 'en': 166}, missing={'kk': [], 'ru': [], 'en': []}"
   },
   {
     "id": "TC-15",
@@ -137,7 +137,7 @@
     "title": "Each page (without CDN fonts) weighs under 1.5 MB; images ≤ 300 KB",
     "covers": "NFR-06",
     "result": "Pass",
-    "evidence": "KB per page: {'index.html': 197, 'education.html': 75, 'projects.html': 284, 'activities.html': 554, 'contact.html': 76}"
+    "evidence": "KB per page: {'index.html': 209, 'education.html': 88, 'projects.html': 297, 'activities.html': 569, 'contact.html': 88}"
   },
   {
     "id": "TC-21",
@@ -166,5 +166,12 @@
     "covers": "FR-12, review R-08",
     "result": "Pass",
     "evidence": "visible links=5, scrollWidth=375"
+  },
+  {
+    "id": "TC-25",
+    "title": "Clicking a book or record opens an info card; Esc closes it and focus returns; text follows the language",
+    "covers": "FR-09, NFR-03",
+    "result": "Pass",
+    "evidence": "opened=True, title=Halsey, sub='американская певица и автор песен · род. в 1994', Esc closed=True, focus back on=a4, kk subtitle='Джейн Остин · 1813 · әдет-ғұрып романы'"
   }
 ]
